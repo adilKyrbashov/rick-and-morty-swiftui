@@ -8,17 +8,15 @@
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+    @StateObject var viewModel: CharacterViewModel
+    init() {
+        let repository = CharacterRepositoryImpl()
+        let useCase = GetCharactersUseCaseImpl(repository: repository)
+        let state = CharacterState()
+        _viewModel = StateObject(wrappedValue: CharacterViewModel(getCharacterUseCase: useCase, state: state))
     }
-}
-
-#Preview {
-    ContentView()
+    
+    var body: some View {
+        CharactersListView(viewModel: viewModel)
+    }
 }
